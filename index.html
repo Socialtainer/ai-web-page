@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 공공·중소기업 AI·클라우드 기반 디지털전환 실무 아카데미 | 정보통신산업진흥원</title>
+  
+  <!-- Pretendard 폰트 CDN -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#1F3A68',
+              dark: '#162A4D',
+              light: '#2A4B85',
+            },
+            brand: {
+              blue: '#2F6FED',
+              blueHover: '#2358C7',
+              mint: '#14B8A6',
+              mintLight: '#E6F8F6',
+              bg: '#F5F7FA',
+            }
+          },
+          boxShadow: {
+            'card': '0 4px 20px -2px rgba(31, 58, 104, 0.06)',
+            'card-hover': '0 12px 28px -4px rgba(31, 58, 104, 0.12)',
+            'header': '0 4px 16px rgba(31, 58, 104, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Pretendard', sans-serif;
+      color: #1E293B;
+      background-color: #FFFFFF;
+      line-height: 1.7;
+      font-size: 16px;
+      word-break: keep-all;
+    }
+
+    /* 카드 호버 및 라운드 규격 (16px) */
+    .edu-card {
+      border-radius: 16px;
+      box-shadow: 0 4px 20px -2px rgba(31, 58, 104, 0.06);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .edu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px -4px rgba(31, 58, 104, 0.12);
+    }
+
+    /* 스크롤 등장 애니메이션 */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 아코디언 부드러운 전환 */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease-out;
+    }
+    .accordion-item.is-open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-icon {
+      transition: transform 0.25s ease;
+    }
+    .accordion-item.is-open .accordion-icon {
+      transform: rotate(180deg);
+    }
+
+    /* 스크롤바 커스텀 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F5F7FA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-blue/15 selection:text-navy pb-20 md:pb-0">
+
+  <!-- 1. 상단 고정 헤더 -->
+  <header id="main-header" class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-100 transition-shadow duration-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- 행사명 축약형 -->
+      <a href="#" class="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue rounded-lg">
+        <div class="w-9 h-9 rounded-xl bg-navy flex items-center justify-center text-white shrink-0">
+          <i data-lucide="cpu" class="w-5 h-5"></i>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-[11px] font-semibold tracking-wider text-brand-blue uppercase leading-none mb-0.5">정보통신산업진흥원</span>
+          <span class="text-sm sm:text-base font-bold text-navy tracking-tight leading-tight">AI·클라우드 디지털전환 아카데미</span>
+        </div>
+      </a>
+
+      <!-- 내비게이션 메뉴 (데스크톱) -->
+      <nav aria-label="주요 섹션 이동" class="hidden md:flex items-center gap-8 text-[15px] font-medium text-slate-600">
+        <a href="#overview" class="hover:text-navy transition-colors py-2">소개</a>
+        <a href="#schedule" class="hover:text-navy transition-colors py-2">일정</a>
+        <a href="#curriculum" class="hover:text-navy transition-colors py-2">커리큘럼</a>
+        <a href="#faq" class="hover:text-navy transition-colors py-2">FAQ</a>
+      </nav>
+
+      <!-- 작은 신청하기 버튼 -->
+      <div class="flex items-center gap-2">
+        <a id="header-apply-btn" href="#" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-brand-blue hover:bg-brand-blueHover text-white text-sm font-semibold transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-blue">
+          <span>신청하기</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. 히어로 섹션 -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-[#F5F7FA] to-white pt-10 pb-14 sm:pt-16 sm:pb-20 border-b border-slate-100">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-3xl">
+          <!-- 모집 안내 배지 -->
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/80 shadow-xs mb-6">
+            <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-navy">
+              <span class="w-2 h-2 rounded-full bg-brand-mint"></span>
+              선착순 24명
+            </span>
+            <span class="text-slate-300">|</span>
+            <span class="text-xs sm:text-sm font-semibold text-brand-blue">3월 12일 마감</span>
+            <span class="text-slate-300">|</span>
+            <span class="text-xs sm:text-sm font-semibold text-teal-700 bg-brand-mintLight px-2 py-0.5 rounded-full">전액 무료</span>
+          </div>
+
+          <!-- 메인 타이틀 & 설명 -->
+          <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-navy tracking-tight leading-[1.28] mb-5">
+            <!-- JS에서 데이터 바인딩 -->
+          </h1>
+          <p id="hero-subtitle" class="text-base sm:text-lg text-slate-600 leading-[1.75] mb-8 max-w-2xl">
+            <!-- JS에서 데이터 바인딩 -->
+          </p>
+
+          <!-- CTA 버튼 그룹 -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+            <a id="hero-apply-btn" href="#" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-brand-blue hover:bg-brand-blueHover text-white font-bold text-base sm:text-[17px] shadow-md hover:shadow-lg transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-blue">
+              <span id="hero-cta-text">지금 교육 신청하기</span>
+              <i data-lucide="external-link" class="w-5 h-5"></i>
+            </a>
+            <a href="#curriculum"
+               class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-white hover:bg-slate-50 text-navy border border-slate-200 font-semibold text-base transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-navy">
+              <span>커리큘럼 살펴보기</span>
+              <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 마감 카운트다운 -->
+    <section aria-label="신청 마감 카운트다운" class="max-w-6xl mx-auto px-4 sm:px-6 -mt-7 relative z-10">
+      <div class="bg-navy text-white rounded-2xl p-5 sm:px-8 sm:py-6 shadow-card flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5 text-center md:text-left">
+          <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0 hidden sm:flex">
+            <i data-lucide="clock" class="w-6 h-6 text-brand-mint"></i>
+          </div>
+          <div>
+            <p class="text-xs sm:text-sm font-medium text-blue-200">참가 신청 접수 마감 안내 (2027-03-12 18:00)</p>
+            <p class="text-base sm:text-lg font-bold tracking-tight mt-0.5">정원(24명) 도달 시 조기 마감될 수 있습니다.</p>
+          </div>
+        </div>
+
+        <div id="countdown-container" class="flex items-center gap-2.5 sm:gap-3 bg-navy-dark/80 border border-white/10 px-5 py-3 rounded-xl">
+          <div class="text-center min-w-[44px]">
+            <span id="cd-days" class="block text-xl sm:text-2xl font-extrabold text-brand-mint tabular-nums">--</span>
+            <span class="text-[11px] text-slate-300">일</span>
+          </div>
+          <span class="text-slate-500 font-bold">:</span>
+          <div class="text-center min-w-[44px]">
+            <span id="cd-hours" class="block text-xl sm:text-2xl font-extrabold text-white tabular-nums">--</span>
+            <span class="text-[11px] text-slate-300">시간</span>
+          </div>
+          <span class="text-slate-500 font-bold">:</span>
+          <div class="text-center min-w-[44px]">
+            <span id="cd-minutes" class="block text-xl sm:text-2xl font-extrabold text-white tabular-nums">--</span>
+            <span class="text-[11px] text-slate-300">분</span>
+          </div>
+          <span class="text-slate-500 font-bold">:</span>
+          <div class="text-center min-w-[44px]">
+            <span id="cd-seconds" class="block text-xl sm:text-2xl font-extrabold text-blue-200 tabular-nums">--</span>
+            <span class="text-[11px] text-slate-300">초</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 핵심 정보 카드 4개 & 5. 이런 분께 추천 & 6. 강조 문구 3개 -->
+    <section id="overview" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 reveal-section">
+      <!-- 섹션 헤더 -->
+      <div class="mb-10">
+        <span class="block text-xs font-bold tracking-widest text-brand-blue uppercase mb-2">PROGRAM OVERVIEW</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-navy tracking-tight">교육 기본 안내</h2>
+      </div>
+
+      <!-- 4. 핵심 정보 카드 4개 -->
+      <div id="core-info-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
+        <!-- JS 렌더링 -->
+      </div>
+
+      <!-- 5. 이런 분께 추천 (교육 대상 칩) -->
+      <div class="bg-brand-bg rounded-2xl p-6 sm:p-8 border border-slate-200/70 mb-14">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <div>
+            <span class="text-xs font-bold tracking-wider text-brand-mint uppercase">TARGET AUDIENCE</span>
+            <h3 class="text-lg sm:text-xl font-bold text-navy mt-0.5">이런 분께 추천합니다</h3>
+          </div>
+          <span class="text-xs sm:text-sm text-slate-500">사전 준비물: 개인 노트북 지참 필수</span>
+        </div>
+        <div id="target-chips" class="flex flex-wrap gap-2.5">
+          <!-- JS 렌더링 -->
+        </div>
+      </div>
+
+      <!-- 6. 강조 문구 3개 -->
+      <div>
+        <div class="mb-6">
+          <span class="block text-xs font-bold tracking-widest text-brand-blue uppercase mb-1.5">KEY HIGHLIGHTS</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-navy">교육 핵심 특징</h3>
+        </div>
+        <div id="highlights-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- JS 렌더링 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 교육 목표 및 기대 효과 -->
+    <section class="py-16 sm:py-24 bg-brand-bg border-y border-slate-200/60 reveal-section">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="mb-10">
+          <span class="block text-xs font-bold tracking-widest text-brand-blue uppercase mb-2">OBJECTIVES & OUTCOMES</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy tracking-tight">교육 목표 및 기대 효과</h2>
+          <p class="text-slate-600 mt-2">4일간의 단계별 학습을 통해 현업에 즉시 적용할 수 있는 실무 역량을 확보합니다.</p>
+        </div>
+
+        <div id="objectives-list" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- JS 렌더링: 학습 내용 -> 기대 성과 흐름 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. 4일 일정 (일자별 탭) -->
+    <section id="schedule" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 reveal-section">
+      <div class="mb-10">
+        <span class="block text-xs font-bold tracking-widest text-brand-blue uppercase mb-2">4-DAY TIMETABLE</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-navy tracking-tight">일자별 교육 일정</h2>
+        <p class="text-slate-600 mt-2">각 일차를 선택하면 오전·오후 세션의 주요 주제와 실습 내용을 확인할 수 있습니다.</p>
+      </div>
+
+      <!-- 일자별 탭 버튼 -->
+      <div role="tablist" aria-label="교육 일차 선택" id="day-tabs" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 mb-8">
+        <!-- JS 렌더링 -->
+      </div>
+
+      <!-- 선택된 일차 상세 패널 -->
+      <div id="day-panel" role="tabpanel" class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-card">
+        <!-- JS 렌더링 -->
+      </div>
+    </section>
+
+    <!-- 9. 상세 커리큘럼 (모듈 8개 아코디언) -->
+    <section id="curriculum" class="py-16 sm:py-24 bg-brand-bg border-y border-slate-200/60 reveal-section">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="block text-xs font-bold tracking-widest text-brand-blue uppercase mb-2">CURRICULUM</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-navy tracking-tight">상세 커리큘럼 (8개 모듈)</h2>
+            <p class="text-slate-600 mt-2">모듈을 클릭하면 세부 학습 내용, 실습 과제, 산출물을 확인할 수 있습니다.</p>
+          </div>
+          <button type="button" id="toggle-all-modules"
+                  class="self-start sm:self-auto px-4 py-2 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-navy hover:bg-slate-50 transition-colors">
+            모두 펼치기
+          </button>
+        </div>
+
+        <div id="curriculum-accordion" class="space-y-3.5">
+          <!-- JS 렌더링 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. 실습 결과물 -->
+    <section class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 reveal-section">
+      <div class="mb-10">
+        <span class="block text-xs font-bold tracking-widest text-brand-blue uppercase mb-2">DELIVERABLES</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-navy tracking-tight">주요 실습 결과물</h2>
+        <p class="text-slate-600 mt-2">교육 수료 시 참가자 개인별로 완성하여 보유하게 되는 7가지 실무 산출물입니다.</p>
+      </div>
+
+      <div id="deliverables-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- JS 렌더링 -->
+      </div>
+    </section>
+
+    <!-- 11. 모집·운영 일정 & 12. 신청 안내 -->
+    <section class="py-16 sm:py-24 bg-brand-bg border-y border-slate-200/60 reveal-section">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          
+          <!-- 11. 모집·운영 일정 (세로 타임라인) -->
+          <div class="lg:col-span-5">
+            <div class="mb-8">
+              <span class="block text-xs font-bold tracking-widest text-brand-blue uppercase mb-2">PROCESS TIMELINE</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-navy tracking-tight">모집 및 운영 일정</h2>
+            </div>
+
+            <div id="timeline-list" class="relative pl-6 border-l-2 border-brand-blue/30 space-y-7">
+              <!-- JS 렌더링 -->
+            </div>
+          </div>
+
+          <!-- 12. 신청 안내 -->
+          <div class="lg:col-span-7">
+            <div class="mb-8">
+              <span class="block text-xs font-bold tracking-widest text-brand-blue uppercase mb-2">APPLICATION GUIDE</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-navy tracking-tight">참가 신청 안내</h2>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-card space-y-6">
+              <div id="application-guide-list" class="divide-y divide-slate-100">
+                <!-- JS 렌더링 -->
+              </div>
+
+              <div class="pt-2">
+                <a id="guide-apply-btn" href="#" target="_blank" rel="noopener noreferrer"
+                   class="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-navy hover:bg-navy-dark text-white font-bold text-base transition-colors">
+                  <span>온라인 참가 신청서 작성하기</span>
+                  <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. FAQ (15개 아코디언 + 실시간 검색창) -->
+    <section id="faq" class="py-16 sm:py-24 max-w-4xl mx-auto px-4 sm:px-6 reveal-section">
+      <div class="text-center mb-10">
+        <span class="block text-xs font-bold tracking-widest text-brand-blue uppercase mb-2">FAQ</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-navy tracking-tight">자주 묻는 질문</h2>
+        <p class="text-slate-600 mt-2">궁금한 키워드를 입력하시면 관련 질문과 답변을 바로 찾으실 수 있습니다.</p>
+      </div>
+
+      <!-- 질문 검색창 -->
+      <div class="relative mb-8">
+        <label for="faq-search" class="sr-only">질문 검색</label>
+        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
+          <i data-lucide="search" class="w-5 h-5 text-slate-400"></i>
+        </div>
+        <input type="search" id="faq-search"
+               placeholder="예: 노트북, 수료증, 선착순, 비용, 클라우드 계정..."
+               class="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-brand-bg border border-slate-200 text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition-all text-base" />
+      </div>
+
+      <!-- 검색 결과 카운트 -->
+      <div class="flex items-center justify-between text-sm text-slate-500 mb-4 px-1">
+        <span id="faq-count">전체 15개 항목</span>
+        <button type="button" id="faq-reset-btn" class="hidden text-brand-blue font-semibold hover:underline">검색 초기화</button>
+      </div>
+
+      <!-- FAQ 아코디언 리스트 -->
+      <div id="faq-list" class="space-y-3">
+        <!-- JS 렌더링 -->
+      </div>
+
+      <!-- 검색 결과 없음 안내 -->
+      <div id="faq-empty" class="hidden text-center py-12 bg-brand-bg rounded-2xl border border-slate-200/70">
+        <i data-lucide="help-circle" class="w-10 h-10 text-slate-400 mx-auto mb-3"></i>
+        <p class="text-slate-700 font-semibold">일치하는 질문이 없습니다.</p>
+        <p class="text-sm text-slate-500 mt-1">다른 검색어를 입력하거나 운영사무국으로 문의해 주세요.</p>
+      </div>
+    </section>
+
+    <!-- 14. 하단 CTA 배너 -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-16 sm:pb-24 reveal-section">
+      <div class="bg-navy rounded-3xl p-8 sm:p-12 lg:p-14 text-white relative overflow-hidden shadow-card">
+        <!-- 은은한 배경 도형 -->
+        <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-brand-blue/20 pointer-events-none"></div>
+        <div class="absolute right-20 -bottom-20 w-48 h-48 rounded-full bg-brand-mint/15 pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="max-w-2xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-brand-mint text-xs font-bold tracking-wider uppercase mb-4">
+              선착순 24명 · 전액 무료 교육
+            </span>
+            <h2 id="bottom-cta-title" class="text-2xl sm:text-3xl font-extrabold leading-snug tracking-tight mb-3">
+              <!-- JS 렌더링 -->
+            </h2>
+            <p class="text-blue-100 text-base">
+              신청 마감: 2027년 3월 12일(금) 18:00까지 · 대전 KT인재개발원 제2연수관
+            </p>
+          </div>
+
+          <div class="shrink-0">
+            <a id="bottom-apply-btn" href="#" target="_blank" rel="noopener noreferrer"
+               class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-brand-mint hover:bg-teal-500 text-navy-dark font-extrabold text-base sm:text-lg shadow-lg transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-navy focus-visible:ring-brand-mint">
+              <span>지금 교육 신청하기</span>
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 15. 푸터 -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+      <div class="flex flex-col md:flex-row justify-between gap-8 pb-8 border-b border-slate-800">
+        <div>
+          <div class="flex items-center gap-2.5 text-white font-bold text-lg mb-3">
+            <i data-lucide="building-2" class="w-5 h-5 text-brand-mint"></i>
+            <span>정보통신산업진흥원 (가상 행사 운영사무국)</span>
+          </div>
+          <p class="text-sm text-slate-400 max-w-xl leading-relaxed">
+            2027 공공·중소기업 AI·클라우드 기반 디지털전환 실무 아카데미
+          </p>
+        </div>
+
+        <div class="text-sm space-y-1.5">
+          <p class="text-white font-semibold mb-2">교육 운영 및 신청 문의</p>
+          <p class="text-slate-400">전화: <span id="footer-phone" class="text-slate-200">042-000-0000</span> (평일 09:00 ~ 18:00)</p>
+          <p class="text-slate-400">이메일: <span id="footer-email" class="text-slate-200">edu-support@example.or.kr</span></p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
+        <p class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800/90 text-amber-300/95 font-medium border border-slate-700/80">
+          <i data-lucide="info" class="w-4 h-4 shrink-0"></i>
+          <span id="footer-notice">본 페이지는 교육 실습용 가상 행사 안내입니다.</span>
+        </p>
+        <p>© 2027 정보통신산업진흥원. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 모바일 하단 고정 CTA 버튼 -->
+  <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 p-3 shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
+    <a id="mobile-sticky-apply-btn" href="#" target="_blank" rel="noopener noreferrer"
+       class="w-full flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-brand-blue active:bg-brand-blueHover text-white font-bold text-base shadow-sm">
+      <span>지금 교육 신청하기</span>
+      <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+    </a>
+  </div>
+
+  <!-- =====================================================================
+       [데이터 및 인터랙션 스크립트]
+       나중에 내용을 수정할 때는 아래 LANDING_DATA 객체의 값만 변경하시면 됩니다.
+  ===================================================================== -->
+  <script>
+    const LANDING_DATA = {
+      // [시트 1: 안내]
+      notice: "본 페이지는 교육 실습용 가상 행사 안내입니다.",
+
+      // [시트 2: 랜딩페이지에 사용할 핵심 홍보 문구]
+      promo: {
+        mainTitle: "2027 공공·중소기업 AI·클라우드 기반 디지털전환 실무 아카데미",
+        mainSubtitle: "생성형 AI 업무 자동화부터 클라우드 아키텍처 설계·배포까지, 4일 집중 실습으로 현업에 바로 적용하는 실무 역량을 완성합니다.",
+        ctaText: "지금 교육 신청하기",
+        highlights: [
+          {
+            badge: "현업 중심 4일 완성",
+            title: "이론은 최소화하고 실습으로 완성하는 28시간 집중 과정",
+            desc: "프롬프트 엔지니어링, RAG 문서 검색, 클라우드 웹앱 배포까지 단계별 실습 과제를 직접 수행합니다."
+          },
+          {
+            badge: "7종 실무 산출물 확보",
+            title: "수료 후 소속 기관·기업에 즉시 도입 가능한 결과물 제작",
+            desc: "업무 자동화 시나리오, 클라우드 아키텍처 설계서, 컨테이너 기반 서비스 프로토타입 등 7종의 결과물을 완성합니다."
+          },
+          {
+            badge: "전액 무료 및 수료증 발급",
+            title: "AI·클라우드 바우처 참여기업 및 지자체 담당자 맞춤 지원",
+            desc: "교육비·실습 클라우드 계정·교재가 전액 무료로 지원되며, 출석률 80% 이상 달성 시 수료증을 발급합니다."
+          }
+        ]
+      },
+
+      // [시트 3: 행사 기본 정보]
+      eventInfo: {
+        organizer: "정보통신산업진흥원 (가상 행사)",
+        period: "2027. 03. 22.(월) ~ 03. 25.(목) [4일간]",
+        time: "매일 09:30 ~ 17:30 (총 28시간, 점심 12:30~13:30)",
+        venue: "대전 KT인재개발원 제2연수관 302호 (오프라인 집합교육)",
+        cost: "전액 무료 (교육비, 실습용 클라우드 환경, 교재 및 중식 제공)",
+        capacity: "선착순 24명 (기관·기업당 최대 2명 권장)",
+        requirements: "개인 노트북 지참 필수 (Windows 10 이상 또는 macOS, Chrome 브라우저 설치)",
+        targets: [
+          "AI·클라우드 바우처 지원사업 참여기업 실무자",
+          "중소·벤처기업 디지털전환(DX) 및 IT 기획·개발 담당자",
+          "지자체·공공기관 디지털 행정 및 스마트서비스 담당자",
+          "생성형 AI 기반 업무 자동화 도입을 준비 중인 실무 리더"
+        ]
+      },
+
+      // [시트 4: 교육 목표 및 기대 효과]
+      objectives: [
+        {
+          learning: "생성형 AI 모델의 원리와 구조화된 프롬프트 작성 기법 학습",
+          outcome: "보고서·공문·기획안 작성 시간을 단축하는 표준 프롬프트 템플릿 확보"
+        },
+        {
+          learning: "기업 내부 문서 기반 RAG(검색증강생성) 파이프라인 구조 이해 및 구현",
+          outcome: "환각(Hallucination)을 최소화한 사내 규정·매뉴얼 질의응답 봇 프로토타입 구축"
+        },
+        {
+          learning: "노코드/로우코드 자동화 도구와 AI API 연동 워크플로우 설계",
+          outcome: "이메일 분류, 회의록 요약, 데이터 정리를 자동화하는 실무 파이프라인 운영"
+        },
+        {
+          learning: "퍼블릭 클라우드 핵심 인프라(컴퓨팅, 네트워크, 스토리지, IAM) 구성 실습",
+          outcome: "보안 규정을 준수하는 클라우드 기본 인프라 환경 독자 구축 및 권한 관리"
+        },
+        {
+          learning: "Docker 컨테이너 패키징 및 클라우드 웹 애플리케이션 배포 프로세스 실습",
+          outcome: "개발된 AI·웹 서비스를 외부 접속 가능한 클라우드 환경에 안정적으로 배포"
+        },
+        {
+          learning: "클라우드 비용 모니터링, 오토스케일링 및 운영 장애 대응 기초 학습",
+          outcome: "예산 초과 방지 알림 설정 및 서비스 가용성을 확보하는 기본 운영 체계 수립"
+        },
+        {
+          learning: "현업 문제 정의부터 AI·클라우드 솔루션 아키텍처 설계 및 발표 수행",
+          outcome: "소속 조직의 디지털전환 과제 기획서 및 실행 로드맵 완성"
+        }
+      ],
+
+      // [시트 5: 교육 전체 일정] (4일 일정)
+      dailySchedule: [
+        {
+          day: "1일차",
+          date: "2027. 03. 22.(월)",
+          theme: "생성형 AI 실무 활용 및 프롬프트 엔지니어링",
+          morning: {
+            time: "09:30 ~ 12:30",
+            topic: "오리엔테이션 및 생성형 AI 최신 동향·공공/기업 도입 사례",
+            practice: "실습 환경 점검, 역할·제약·출력형식 기반 구조화 프롬프트 설계 실습"
+          },
+          afternoon: {
+            time: "13:30 ~ 17:30",
+            topic: "업무 문서 자동화 및 데이터 분석을 위한 멀티스텝 프롬프팅",
+            practice: "공공 제안서·사업계획서 초안 생성 및 비정형 민원·설문 데이터 요약 실습"
+          }
+        },
+        {
+          day: "2일차",
+          date: "2027. 03. 23.(화)",
+          theme: "RAG 기반 지식검색 시스템 및 업무 자동화 워크플로우",
+          morning: {
+            time: "09:30 ~ 12:30",
+            topic: "RAG(검색증강생성) 아키텍처 원리와 임베딩·벡터 DB 이해",
+            practice: "PDF/한글(HWP) 규정집 청킹(Chunking) 및 사내 지식검색 챗봇 구현"
+          },
+          afternoon: {
+            time: "13:30 ~ 17:30",
+            topic: "LLM API 활용 및 외부 협업 도구 연동 업무 자동화",
+            practice: "일일 업무 보고 자동 취합 및 알림 발송 자동화 시나리오 제작"
+          }
+        },
+        {
+          day: "3일차",
+          date: "2027. 03. 24.(수)",
+          theme: "클라우드 인프라 핵심 구성 및 보안·네트워크 설계",
+          morning: {
+            time: "09:30 ~ 12:30",
+            topic: "클라우드 컴퓨팅 아키텍처 및 IAM 최소 권한 보안 정책",
+            practice: "실습 계정 보안 설정(MFA, IAM 역할 분리) 및 가상 네트워크(VPC) 구성"
+          },
+          afternoon: {
+            time: "13:30 ~ 17:30",
+            topic: "클라우드 서버(VM)·스토리지·관리형 데이터베이스 연동",
+            practice: "웹 서버 인스턴스 생성, 보안 그룹 방화벽 설정 및 객체 스토리지 연동"
+          }
+        },
+        {
+          day: "4일차",
+          date: "2027. 03. 25.(목)",
+          theme: "컨테이너 기반 AI 서비스 배포 및 디지털전환 과제 발표",
+          morning: {
+            time: "09:30 ~ 12:30",
+            topic: "Docker 컨테이너 기초 및 클라우드 서비스 배포 전략",
+            practice: "2일차 제작 AI 애플리케이션 컨테이너 이미지 빌드 및 클라우드 배포"
+          },
+          afternoon: {
+            time: "13:30 ~ 17:30",
+            topic: "클라우드 비용 최적화·모니터링 및 종합 미니 프로젝트 발표",
+            practice: "현업 적용 디지털전환 아키텍처 설계서 발표, 강사 피드백 및 수료식"
+          }
+        }
+      ],
+
+      // [시트 6: 상세 커리큘럼] (모듈 8개)
+      curriculumModules: [
+        {
+          id: "M1",
+          dayTag: "1일차 오전",
+          title: "모듈 1. 디지털전환 트렌드와 생성형 AI 실무 적용 전략",
+          details: "공공기관 및 중소·벤처기업의 AI·클라우드 바우처 우수 활용 사례 분석, LLM 작동 원리와 보안 유의사항(개인정보·기밀 유출 방지 기준) 학습",
+          task: "자사·소속 부서의 반복 업무 리스트 도출 및 AI 적용 우선순위 매트릭스 작성",
+          deliverable: "업무 자동화 대상 과제 정의서 (1종)"
+        },
+        {
+          id: "M2",
+          dayTag: "1일차 오후",
+          title: "모듈 2. 실무 문서·데이터 처리를 위한 프롬프트 엔지니어링",
+          details: "Few-shot, Chain-of-Thought(CoT), JSON 구조화 출력 기법 습득 및 환각 억제를 위한 근거 기반 질의 기법 실습",
+          task: "행정·비즈니스 보고서 요약, 보도자료 초안 작성, 대량 고객 VOC 분류 프롬프트 구축",
+          deliverable: "현업 맞춤형 표준 프롬프트 템플릿 패키지 (5종 이상)"
+        },
+        {
+          id: "M3",
+          dayTag: "2일차 오전",
+          title: "모듈 3. 기업·기관 내부 문서 기반 RAG 지식검색 시스템 구축",
+          details: "문서 전처리(파싱·청킹), 임베딩 모델 선택 기준, 벡터 데이터베이스 검색 정확도 향상(리랭킹) 원리 학습",
+          task: "업무 매뉴얼 및 규정 PDF를 업로드하여 출처 페이지까지 답변하는 질의응답 봇 구현",
+          deliverable: "사내 규정·매뉴얼 RAG 질의응답 프로토타입"
+        },
+        {
+          id: "M4",
+          dayTag: "2일차 오후",
+          title: "모듈 4. AI API 및 자동화 도구를 활용한 업무 파이프라인 구현",
+          details: "REST API 기초 구조 이해, 웹훅(Webhook) 트리거와 LLM API를 결합한 노코드/로우코드 자동화 워크플로우 설계",
+          task: "신규 문의 접수 시 자동 분류·초안 생성 후 담당자 메일/메신저로 전달하는 자동화 흐름 구축",
+          deliverable: "실무 연동 AI 업무 자동화 워크플로우 시나리오"
+        },
+        {
+          id: "M5",
+          dayTag: "3일차 오전",
+          title: "모듈 5. 클라우드 기본 아키텍처와 보안·네트워크 환경 구축",
+          details: "클라우드 서비스 모델(IaaS/PaaS/SaaS) 비교, VPC 서브넷 설계, IAM 사용자·역할 기반 접근 제어 및 보안 컴플라이언스 기초",
+          task: "퍼블릭/프라이빗 서브넷 분리 네트워크 구성 및 최소 권한 원칙이 적용된 IAM 정책 생성",
+          deliverable: "클라우드 네트워크 및 보안 구성 아키텍처 다이어그램"
+        },
+        {
+          id: "M6",
+          dayTag: "3일차 오후",
+          title: "모듈 6. 클라우드 컴퓨팅·스토리지 및 데이터베이스 운영 실습",
+          details: "가상 서버(VM) 인스턴스 프로비저닝, SSH 키 관리, 인바운드/아웃바운드 방화벽(보안 그룹) 설정 및 객체 스토리지 권한 관리",
+          task: "리눅스 기반 클라우드 서버 구축, 웹 서버 구동 및 파일 업로드용 스토리지 버킷 연동",
+          deliverable: "클라우드 웹 서버 및 스토리지 연동 운영 환경"
+        },
+        {
+          id: "M7",
+          dayTag: "4일차 오전",
+          title: "모듈 7. 컨테이너 패키징 및 클라우드 AI 웹앱 배포",
+          details: "Docker 이미지와 컨테이너 개념, Dockerfile 작성법, 클라우드 컨테이너 실행 환경으로의 무중단 배포 절차 학습",
+          task: "앞서 제작한 RAG·AI 웹 인터페이스를 Docker 이미지로 패키징하여 클라우드 URL로 배포",
+          deliverable: "외부 접속 가능한 클라우드 기반 AI 웹 서비스 프로토타입"
+        },
+        {
+          id: "M8",
+          dayTag: "4일차 오후",
+          title: "모듈 8. 클라우드 비용·운영 관리 및 디지털전환 실행 계획 수립",
+          details: "클라우드 과금 체계 이해, 예산 초과 경보(Billing Alert) 설정, 로그 모니터링 기초 및 바우처 사업 연계 방안 안내",
+          task: "4일간 학습한 내용을 종합하여 소속 기관·기업의 디지털전환 도입 기획안 작성 및 발표",
+          deliverable: "디지털전환 도입 실행 로드맵 및 아키텍처 제안서"
+        }
+      ],
+
+      // [시트 7: 실습 결과물] (7개 결과물 + 검증 기준)
+      deliverables: [
+        {
+          num: "01",
+          title: "업무 자동화 대상 과제 정의서",
+          desc: "현업 프로세스 분석을 통해 도출한 AI·클라우드 우선 적용 과제 및 기대효과 정리 문서",
+          criteria: "검증 기준: 현행 업무 소요시간·병목구간 명시 및 정량적 개선 목표 2개 이상 포함"
+        },
+        {
+          num: "02",
+          title: "현업 맞춤형 표준 프롬프트 템플릿 5종",
+          desc: "보고서 작성, 회의록 요약, 데이터 분류 등 즉시 재사용 가능한 구조화 프롬프트 세트",
+          criteria: "검증 기준: 역할·입력·제약조건·출력포맷 4요소 포함 및 실제 테스트 결과 첨부"
+        },
+        {
+          num: "03",
+          title: "사내 규정·매뉴얼 RAG 질의응답 봇",
+          desc: "실제 PDF 문서를 학습하여 근거 문단과 함께 정확한 답변을 제공하는 검색형 AI 챗봇",
+          criteria: "검증 기준: 지정 문서 내 질의 5문항 테스트 시 출처 표기 및 정확도 80% 이상 달성"
+        },
+        {
+          num: "04",
+          title: "AI 기반 업무 자동화 워크플로우",
+          desc: "입력 데이터 수집부터 AI 요약·분류, 결과 알림까지 자동으로 실행되는 연동 파이프라인",
+          criteria: "검증 기준: 트리거 입력 후 1분 이내 최종 알림 수신까지 오류 없이 종단간 동작 확인"
+        },
+        {
+          num: "05",
+          title: "클라우드 보안·네트워크 아키텍처 설계서",
+          desc: "VPC 네트워크 분리, 방화벽 규칙, IAM 권한 체계가 반영된 클라우드 인프라 구성도",
+          criteria: "검증 기준: 외부 노출 포트 최소화(80/443 외 차단) 및 루트 계정 미사용 정책 반영"
+        },
+        {
+          num: "06",
+          title: "클라우드 배포 AI 웹 서비스 프로토타입",
+          desc: "Docker 컨테이너로 패키징되어 클라우드 환경에서 실제 URL로 접속 가능한 웹 애플리케이션",
+          criteria: "검증 기준: 외부 브라우저에서 발급된 엔드포인트 URL 접속 및 정상 응답(HTTP 200) 확인"
+        },
+        {
+          num: "07",
+          title: "디지털전환(DX) 도입 실행 로드맵",
+          desc: "수료 후 현업 적용을 위한 단계별 추진 일정, 소요 예산(바우처 활용안), 리스크 대응 계획서",
+          criteria: "검증 기준: 3개월 단기 실행과제 및 클라우드 월간 예상 비용 산출 내역 포함"
+        }
+      ],
+
+      // [시트 8: 모집·운영 일정] (세로 타임라인)
+      timeline: [
+        {
+          step: "STEP 01",
+          title: "교육생 모집 공고",
+          period: "2027. 02. 15.(월)",
+          desc: "정보통신산업진흥원 홈페이지 및 바우처 포털 공고 게시"
+        },
+        {
+          step: "STEP 02",
+          title: "참가 신청 접수",
+          period: "2027. 02. 15.(월) ~ 03. 12.(금) 18:00",
+          desc: "온라인 신청 페이지를 통한 선착순 24명 접수 (정원 충족 시 마감)"
+        },
+        {
+          step: "STEP 03",
+          title: "교육 대상자 확정 및 안내",
+          period: "2027. 03. 15.(월) 14:00",
+          desc: "자격 요건 확인 후 선발 결과 개별 문자(SMS) 및 이메일 통보"
+        },
+        {
+          step: "STEP 04",
+          title: "4일 집중 실무 교육 운영",
+          period: "2027. 03. 22.(월) ~ 03. 25.(목)",
+          desc: "대전 KT인재개발원 제2연수관 오프라인 집합 실습 진행"
+        },
+        {
+          step: "STEP 05",
+          title: "수료 판정 및 수료증 발급",
+          period: "2027. 03. 26.(금)",
+          desc: "전체 교육시간 80%(23시간) 이상 출석 시 온라인 수료증 발급"
+        }
+      ],
+
+      // [시트 9: 교육 신청 관련 정보]
+      applicationInfo: {
+        applyUrl: "https://example.or.kr/edu/2027-ai-cloud-dx-apply",
+        deadlineIso: "2027-03-12T18:00:00+09:00",
+        phone: "042-000-0000",
+        email: "edu-support@example.or.kr",
+        guides: [
+          {
+            label: "신청 방법",
+            content: "본 페이지의 '지금 교육 신청하기' 버튼을 통해 온라인 신청서 작성 및 제출 (방문·우편 접수 불가)"
+          },
+          {
+            label: "필수 입력 정보",
+            content: "소속 기관/기업명, 부서 및 직급, 성명, 휴대전화번호, 이메일, 사업자등록번호(기업인 경우), 간단한 지원 동기"
+          },
+          {
+            label: "참가 확정 방식",
+            content: "교육 대상 요건 충족 여부 확인 후 접수 순서에 따라 선착순 24명 확정 (대기 인원 5명 별도 관리)"
+          },
+          {
+            label: "취소 및 변경 정책",
+            content: "교육 시작 3일 전(2027. 03. 19. 18:00)까지 유선 또는 이메일로 취소 통보 필수. 무단 불참(No-Show) 시 향후 진흥원 주관 교육 선발이 제한될 수 있습니다."
+          },
+          {
+            label: "개인정보 처리 안내",
+            content: "수집된 개인정보는 교육생 선발, 출결 관리, 실습 클라우드 계정 발급 및 수료증 발행 목적으로만 활용되며 교육 종료 후 관련 법령에 따라 안전하게 파기됩니다."
+          }
+        ]
+      },
+
+      // [시트 10: FAQ] (15개)
+      faqs: [
+        {
+          q: "AI·클라우드 바우처 사업에 현재 참여하지 않은 기업이나 지자체 담당자도 신청할 수 있나요?",
+          a: "네, 신청 가능합니다. AI·클라우드 바우처 참여기업을 우선 고려하되, 향후 디지털전환 도입을 준비 중인 중소·벤처기업 실무자와 지자체·공공기관 담당자 모두 지원하실 수 있습니다."
+        },
+        {
+          q: "비전공자나 코딩 경험이 적은 기획·행정 담당자도 따라갈 수 있는 난이도인가요?",
+          a: "네, 비전공자도 실습할 수 있도록 구성되어 있습니다. 복잡한 프로그래밍 코드 작성보다는 표준 프롬프트 설계, 노코드/로우코드 자동화 도구, 클라우드 콘솔 GUI 기반 실습 중심으로 진행되며 현장 실습 조교가 상주하여 지원합니다."
+        },
+        {
+          q: "교육 참가 비용이 정말 전액 무료인가요?",
+          a: "네, 교육비, 실습용 클라우드 계정 비용, 교육 교재 및 4일간의 중식이 전액 무료로 지원됩니다. 다만, 교육장 이동을 위한 교통비 및 숙박비는 지원되지 않습니다."
+        },
+        {
+          q: "개인 노트북을 반드시 지참해야 하나요? 권장 사양이 궁금합니다.",
+          a: "네, 실습 중심 과정이므로 개인 노트북 지참이 필수입니다. Windows 10/11 또는 macOS가 설치되어 있고 Wi-Fi 접속과 최신 Chrome 브라우저 실행이 원활한 노트북이면 충분합니다."
+        },
+        {
+          q: "실습에 사용하는 클라우드 계정은 개인 카드를 등록해 만들어야 하나요?",
+          a: "아니요, 개인 신용카드 등록이 필요하지 않습니다. 교육 기간 동안 안전하게 사용할 수 있는 실습 전용 클라우드 샌드박스 계정을 교육장에서 일괄 발급해 드립니다."
+        },
+        {
+          q: "선착순 24명 선발 기준은 어떻게 되나요?",
+          a: "신청서에 기재된 소속 및 업무 연관성(교육 대상 적격 여부)을 기본 확인한 뒤, 온라인 신청서 최종 제출 시각 기준으로 선착순 24명을 선발합니다. 정원 마감 이후 신청자 중 5명은 예비 후보로 등록됩니다."
+        },
+        {
+          q: "한 기업 또는 기관에서 여러 명이 동시에 신청할 수 있나요?",
+          a: "더 많은 기관·기업에 교육 기회를 제공하기 위해 동일 기업·기관당 최대 2명까지 선발하는 것을 원칙으로 합니다. 3명 이상 신청 시 접수 순으로 2명만 우선 선발될 수 있습니다."
+        },
+        {
+          q: "선발 결과는 언제, 어떻게 확인할 수 있나요?",
+          a: "신청 마감 후 2027년 3월 15일(월) 14:00에 신청서에 입력하신 휴대전화 문자(SMS)와 이메일을 통해 선발 확정 안내문을 개별 발송해 드립니다."
+        },
+        {
+          q: "4일 전 일정을 모두 참석해야 하나요? 일부 일차만 수강할 수도 있나요?",
+          a: "본 과정은 1일차부터 4일차까지 실습 결과물이 단계적으로 연결되는 통합 커리큘럼입니다. 따라서 4일 전 일정 참여가 가능한 분만 신청해 주시기 바랍니다."
+        },
+        {
+          q: "수료증 발급 기준은 어떻게 되나요?",
+          a: "전체 교육 시간(28시간)의 80% 이상(23시간 이상) 출석하고 주요 실습 과제를 제출한 교육생에 한해 정보통신산업진흥원 명의의 온라인 수료증이 발급됩니다."
+        },
+        {
+          q: "갑작스러운 업무 일정으로 참석이 어려워지면 어떻게 취소하나요?",
+          a: "대기 중인 예비 신청자에게 기회가 돌아갈 수 있도록 늦어도 교육 시작 3일 전(2027년 3월 19일 18:00)까지 운영사무국 전화(042-000-0000) 또는 이메일로 취소 의사를 알려주시기 바랍니다."
+        },
+        {
+          q: "교육장(대전 KT인재개발원)에 주차가 가능한가요?",
+          a: "연수원 내 주차 공간 이용이 가능하나, 교육 당일 다른 연수 일정과 겹칠 경우 혼잡할 수 있으므로 가급적 대중교통(KTX 대전역 또는 정부청사 시외버스터미널에서 택시 약 15~20분 소요) 이용을 권장합니다."
+        },
+        {
+          q: "교육 중 작성한 프롬프트나 실습 결과물을 교육 종료 후에도 가져갈 수 있나요?",
+          a: "네, 가능합니다. 교육 기간 중 작성한 프롬프트 템플릿, 자동화 워크플로우 설정 파일, 아키텍처 설계서 및 코드는 개인 이메일이나 GitHub/클라우드 드라이브로 백업하여 현업에 바로 활용하실 수 있습니다."
+        },
+        {
+          q: "교육생 소속 기관의 내부 보안 문서를 실습에 사용해도 되나요?",
+          a: "보안 사고 예방을 위해 대외비나 개인정보가 포함된 실제 내부 문서는 실습에 사용하지 않습니다. 교육장에서 제공하는 공개 행정 데이터 및 표준 샘플 문서를 활용해 안전하게 실습을 진행합니다."
+        },
+        {
+          q: "교육 수료 후 AI·클라우드 바우처 지원사업 신청 시 가점이나 후속 컨설팅이 있나요?",
+          a: "본 교육은 실무 역량 강화를 위한 과정으로 바우처 선정 심사 가점과는 무관합니다. 다만, 4일차 오후에 AI·클라우드 바우처 사업 안내 및 현장 질의응답 시간을 별도로 운영합니다."
+        }
+      ]
+    };
+
+    /* =====================================================================
+       UI 렌더링 및 인터랙션 초기화
+    ===================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. 공통 링크 및 텍스트 바인딩
+      const applyUrl = LANDING_DATA.applicationInfo.applyUrl;
+      const applyButtons = [
+        "header-apply-btn",
+        "hero-apply-btn",
+        "guide-apply-btn",
+        "bottom-apply-btn",
+        "mobile-sticky-apply-btn"
+      ];
+      applyButtons.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = applyUrl;
+      });
+
+      document.getElementById("hero-title").textContent = LANDING_DATA.promo.mainTitle;
+      document.getElementById("hero-subtitle").textContent = LANDING_DATA.promo.mainSubtitle;
+      document.getElementById("hero-cta-text").textContent = LANDING_DATA.promo.ctaText;
+      document.getElementById("bottom-cta-title").textContent = LANDING_DATA.promo.mainTitle;
+
+      document.getElementById("footer-phone").textContent = LANDING_DATA.applicationInfo.phone;
+      document.getElementById("footer-email").textContent = LANDING_DATA.applicationInfo.email;
+      document.getElementById("footer-notice").textContent = LANDING_DATA.notice;
+
+      // 2. 헤더 스크롤 그림자 효과
+      const header = document.getElementById("main-header");
+      const handleScroll = () => {
+        if (window.scrollY > 12) {
+          header.classList.add("shadow-header");
+        } else {
+          header.classList.remove("shadow-header");
+        }
+      };
+      window.addEventListener("scroll", handleScroll, { passive: true });
+      handleScroll();
+
+      // 3. 마감 카운트다운 타이머
+      const deadline = new Date(LANDING_DATA.applicationInfo.deadlineIso).getTime();
+      const cdContainer = document.getElementById("countdown-container");
+      const cdDays = document.getElementById("cd-days");
+      const cdHours = document.getElementById("cd-hours");
+      const cdMinutes = document.getElementById("cd-minutes");
+      const cdSeconds = document.getElementById("cd-seconds");
+
+      const updateCountdown = () => {
+        const now = Date.now();
+        const diff = deadline - now;
+
+        if (diff <= 0) {
+          cdContainer.innerHTML = `<span class="px-4 py-1.5 text-base sm:text-lg font-extrabold text-amber-300 tracking-wide">모집 마감</span>`;
+          return true;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        cdDays.textContent = String(days).padStart(2, "0");
+        cdHours.textContent = String(hours).padStart(2, "0");
+        cdMinutes.textContent = String(minutes).padStart(2, "0");
+        cdSeconds.textContent = String(seconds).padStart(2, "0");
+        return false;
+      };
+
+      if (!updateCountdown()) {
+        const timerId = setInterval(() => {
+          if (updateCountdown()) clearInterval(timerId);
+        }, 1000);
+      }
+
+      // 4. 핵심 정보 카드 4개 렌더링
+      const coreCardsData = [
+        { icon: "calendar", label: "교육 기간", value: LANDING_DATA.eventInfo.period },
+        { icon: "clock-3", label: "교육 시간", value: LANDING_DATA.eventInfo.time },
+        { icon: "map-pin", label: "교육 장소", value: LANDING_DATA.eventInfo.venue },
+        { icon: "badge-check", label: "교육 비용", value: LANDING_DATA.eventInfo.cost }
+      ];
+      const coreInfoGrid = document.getElementById("core-info-grid");
+      coreInfoGrid.innerHTML = coreCardsData.map(item => `
+        <div class="edu-card bg-white border border-slate-200/80 p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-brand-blue/10 text-brand-blue flex items-center justify-center mb-4">
+              <i data-lucide="${item.icon}" class="w-5 h-5"></i>
+            </div>
+            <span class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">${item.label}</span>
+            <p class="text-[15px] sm:text-base font-bold text-navy leading-snug">${item.value}</p>
+          </div>
+        </div>
+      `).join("");
+
+      // 5. 추천 대상 칩 렌더링
+      const targetChips = document.getElementById("target-chips");
+      targetChips.innerHTML = LANDING_DATA.eventInfo.targets.map(target => `
+        <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-slate-200 text-sm sm:text-[15px] font-medium text-slate-700 shadow-2xs">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-mint shrink-0"></i>
+          <span>${target}</span>
+        </span>
+      `).join("");
+
+      // 6. 강조 문구 3개 렌더링
+      const highlightsGrid = document.getElementById("highlights-grid");
+      highlightsGrid.innerHTML = LANDING_DATA.promo.highlights.map(item => `
+        <div class="edu-card bg-white border border-slate-200/80 p-6 sm:p-7">
+          <span class="inline-block px-3 py-1 rounded-lg bg-brand-mintLight text-teal-800 text-xs font-bold mb-3.5">
+            ${item.badge}
+          </span>
+          <h4 class="text-lg font-bold text-navy leading-snug mb-2.5">${item.title}</h4>
+          <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">${item.desc}</p>
+        </div>
+      `).join("");
+
+      // 7. 교육 목표 및 기대 효과 (학습 내용 -> 기대 성과)
+      const objectivesList = document.getElementById("objectives-list");
+      objectivesList.innerHTML = LANDING_DATA.objectives.map((obj, idx) => `
+        <div class="edu-card bg-white border border-slate-200/80 p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-navy text-white text-xs font-bold shrink-0 mt-0.5">
+              0${idx + 1}
+            </span>
+            <div>
+              <span class="text-xs font-semibold text-slate-400 block mb-0.5">학습 내용</span>
+              <p class="text-[15px] sm:text-base font-semibold text-slate-800 leading-snug">${obj.learning}</p>
+            </div>
+          </div>
+          <div class="bg-brand-bg rounded-xl p-3.5 border border-slate-100 flex items-start gap-2.5">
+            <i data-lucide="arrow-right-circle" class="w-5 h-5 text-brand-blue shrink-0 mt-0.5"></i>
+            <div>
+              <span class="text-xs font-bold text-brand-blue block mb-0.5">기대 성과</span>
+              <p class="text-sm sm:text-[15px] font-medium text-navy leading-snug">${obj.outcome}</p>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      // 8. 4일 일정 (탭 인터페이스)
+      const dayTabsContainer = document.getElementById("day-tabs");
+      const dayPanel = document.getElementById("day-panel");
+      let activeDayIndex = 0;
+
+      const renderDaySchedule = (index) => {
+        activeDayIndex = index;
+        // 탭 버튼 상태 업데이트
+        dayTabsContainer.innerHTML = LANDING_DATA.dailySchedule.map((item, idx) => {
+          const isSelected = idx === activeDayIndex;
+          return `
+            <button type="button"
+                    role="tab"
+                    aria-selected="${isSelected}"
+                    aria-controls="day-panel"
+                    data-day-idx="${idx}"
+                    class="day-tab-btn text-left p-4 rounded-2xl border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue ${
+                      isSelected
+                        ? "bg-navy text-white border-navy shadow-md"
+                        : "bg-white text-slate-700 border-slate-200 hover:border-brand-blue/50 hover:bg-slate-50"
+                    }">
+              <span class="block text-xs font-bold ${isSelected ? "text-brand-mint" : "text-brand-blue"} mb-0.5">${item.day}</span>
+              <span class="block text-sm sm:text-base font-bold tracking-tight">${item.date}</span>
+            </button>
+          `;
+        }).join("");
+
+        // 탭 패널 내용 업데이트
+        const current = LANDING_DATA.dailySchedule[activeDayIndex];
+        dayPanel.innerHTML = `
+          <div class="pb-5 mb-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-brand-blue/10 text-brand-blue text-xs font-bold mb-1.5">
+                ${current.day} · ${current.date}
+              </span>
+              <h3 class="text-xl sm:text-2xl font-bold text-navy">${current.theme}</h3>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- 오전 세션 -->
+            <div class="rounded-2xl bg-brand-bg p-5 sm:p-6 border border-slate-200/60">
+              <div class="flex items-center justify-between mb-3">
+                <span class="inline-flex items-center gap-1.5 text-sm font-bold text-navy">
+                  <i data-lucide="sun" class="w-4 h-4 text-amber-500"></i>
+                  오전 세션
+                </span>
+                <span class="text-xs font-semibold text-slate-500 bg-white px-2.5 py-1 rounded-md border border-slate-200/70">
+                  ${current.morning.time}
+                </span>
+              </div>
+              <h4 class="text-base sm:text-lg font-bold text-slate-800 mb-3 leading-snug">${current.morning.topic}</h4>
+              <div class="bg-white rounded-xl p-3.5 border border-slate-200/60">
+                <span class="block text-xs font-bold text-brand-blue mb-1">주요 실습</span>
+                <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">${current.morning.practice}</p>
+              </div>
+            </div>
+
+            <!-- 오후 세션 -->
+            <div class="rounded-2xl bg-brand-bg p-5 sm:p-6 border border-slate-200/60">
+              <div class="flex items-center justify-between mb-3">
+                <span class="inline-flex items-center gap-1.5 text-sm font-bold text-navy">
+                  <i data-lucide="sunset" class="w-4 h-4 text-brand-blue"></i>
+                  오후 세션
+                </span>
+                <span class="text-xs font-semibold text-slate-500 bg-white px-2.5 py-1 rounded-md border border-slate-200/70">
+                  ${current.afternoon.time}
+                </span>
+              </div>
+              <h4 class="text-base sm:text-lg font-bold text-slate-800 mb-3 leading-snug">${current.afternoon.topic}</h4>
+              <div class="bg-white rounded-xl p-3.5 border border-slate-200/60">
+                <span class="block text-xs font-bold text-brand-mint mb-1">주요 실습</span>
+                <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">${current.afternoon.practice}</p>
+              </div>
+            </div>
+          </div>
+        `;
+        lucide.createIcons();
+      };
+
+      dayTabsContainer.addEventListener("click", (e) => {
+        const btn = e.target.closest(".day-tab-btn");
+        if (!btn) return;
+        const idx = Number(btn.dataset.dayIdx);
+        renderDaySchedule(idx);
+      });
+
+      // 키보드 좌우 화살표 탭 전환 지원
+      dayTabsContainer.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          const dir = e.key === "ArrowRight" ? 1 : -1;
+          const nextIdx = (activeDayIndex + dir + LANDING_DATA.dailySchedule.length) % LANDING_DATA.dailySchedule.length;
+          renderDaySchedule(nextIdx);
+          dayTabsContainer.querySelector(`[data-day-idx="${nextIdx}"]`).focus();
+        }
+      });
+
+      renderDaySchedule(0);
+
+      // 9. 상세 커리큘럼 (모듈 8개 아코디언)
+      const curriculumContainer = document.getElementById("curriculum-accordion");
+      curriculumContainer.innerHTML = LANDING_DATA.curriculumModules.map((mod, idx) => `
+        <div class="accordion-item bg-white rounded-2xl border border-slate-200/80 shadow-2xs overflow-hidden ${idx === 0 ? "is-open" : ""}">
+          <h3>
+            <button type="button"
+                    aria-expanded="${idx === 0 ? "true" : "false"}"
+                    class="accordion-trigger w-full px-5 py-4 sm:px-6 sm:py-5 text-left flex items-center justify-between gap-4 hover:bg-slate-50/80 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-blue">
+              <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
+                <span class="inline-flex self-start px-2.5 py-0.5 rounded-md bg-navy/10 text-navy text-xs font-bold shrink-0">
+                  ${mod.dayTag}
+                </span>
+                <span class="text-base sm:text-lg font-bold text-navy leading-snug">${mod.title}</span>
+              </div>
+              <i data-lucide="chevron-down" class="accordion-icon w-5 h-5 text-slate-400 shrink-0"></i>
+            </button>
+          </h3>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-5 pb-5 sm:px-6 sm:pb-6 pt-2 border-t border-slate-100 space-y-3.5 text-sm sm:text-[15px]">
+                <div class="flex flex-col sm:flex-row sm:gap-4">
+                  <span class="font-bold text-slate-500 w-24 shrink-0">세부 내용</span>
+                  <p class="text-slate-700 leading-relaxed">${mod.details}</p>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:gap-4">
+                  <span class="font-bold text-brand-blue w-24 shrink-0">실습 과제</span>
+                  <p class="text-slate-700 leading-relaxed">${mod.task}</p>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:gap-4 bg-brand-bg p-3.5 rounded-xl">
+                  <span class="font-bold text-teal-700 w-24 shrink-0">산출물</span>
+                  <p class="font-semibold text-navy">${mod.deliverable}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      // 아코디언 공통 토글 핸들러
+      const setupAccordion = (container) => {
+        container.addEventListener("click", (e) => {
+          const trigger = e.target.closest(".accordion-trigger");
+          if (!trigger) return;
+          const item = trigger.closest(".accordion-item");
+          const isOpen = item.classList.toggle("is-open");
+          trigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+      };
+      setupAccordion(curriculumContainer);
+
+      // 모듈 전체 펼치기/접기 버튼
+      const toggleAllBtn = document.getElementById("toggle-all-modules");
+      let allExpanded = false;
+      toggleAllBtn.addEventListener("click", () => {
+        allExpanded = !allExpanded;
+        const items = curriculumContainer.querySelectorAll(".accordion-item");
+        items.forEach(item => {
+          item.classList.toggle("is-open", allExpanded);
+          item.querySelector(".accordion-trigger").setAttribute("aria-expanded", allExpanded ? "true" : "false");
+        });
+        toggleAllBtn.textContent = allExpanded ? "모두 접기" : "모두 펼치기";
+      });
+
+      // 10. 실습 결과물 7개 렌더링
+      const deliverablesGrid = document.getElementById("deliverables-grid");
+      deliverablesGrid.innerHTML = LANDING_DATA.deliverables.map(item => `
+        <div class="edu-card bg-white border border-slate-200/80 p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-extrabold tracking-wider text-brand-blue bg-brand-blue/10 px-2.5 py-1 rounded-md">
+                산출물 ${item.num}
+              </span>
+              <i data-lucide="file-check-2" class="w-5 h-5 text-brand-mint"></i>
+            </div>
+            <h3 class="text-lg font-bold text-navy mb-2 leading-snug">${item.title}</h3>
+            <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed mb-4">${item.desc}</p>
+          </div>
+          <p class="text-xs text-slate-500 pt-3.5 border-t border-slate-100 leading-relaxed">
+            ${item.criteria}
+          </p>
+        </div>
+      `).join("");
+
+      // 11. 모집·운영 일정 타임라인 렌더링
+      const timelineList = document.getElementById("timeline-list");
+      timelineList.innerHTML = LANDING_DATA.timeline.map((item, idx) => `
+        <div class="relative">
+          <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full border-2 border-white ${
+            idx === 1 ? "bg-brand-mint ring-4 ring-brand-mint/20" : "bg-brand-blue"
+          }"></span>
+          <span class="text-xs font-bold text-brand-blue tracking-wider uppercase">${item.step}</span>
+          <h3 class="text-base sm:text-lg font-bold text-navy mt-0.5">${item.title}</h3>
+          <p class="text-sm font-semibold text-slate-700 mt-0.5">${item.period}</p>
+          <p class="text-sm text-slate-500 mt-1">${item.desc}</p>
+        </div>
+      `).join("");
+
+      // 12. 신청 안내 렌더링
+      const appGuideList = document.getElementById("application-guide-list");
+      appGuideList.innerHTML = LANDING_DATA.applicationInfo.guides.map(item => `
+        <div class="py-4 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:gap-6">
+          <dt class="text-sm sm:text-[15px] font-bold text-navy sm:w-32 shrink-0 mb-1 sm:mb-0">${item.label}</dt>
+          <dd class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">${item.content}</dd>
+        </div>
+      `).join("");
+
+      // 13. FAQ 렌더링 및 실시간 검색 필터링
+      const faqList = document.getElementById("faq-list");
+      const faqSearch = document.getElementById("faq-search");
+      const faqCount = document.getElementById("faq-count");
+      const faqResetBtn = document.getElementById("faq-reset-btn");
+      const faqEmpty = document.getElementById("faq-empty");
+
+      const renderFaqs = (keyword = "") => {
+        const normalized = keyword.trim().toLowerCase();
+        const filtered = LANDING_DATA.faqs.filter(item =>
+          item.q.toLowerCase().includes(normalized) || item.a.toLowerCase().includes(normalized)
+        );
+
+        faqCount.textContent = normalized
+          ? `검색 결과 ${filtered.length}개`
+          : `전체 ${LANDING_DATA.faqs.length}개 항목`;
+
+        faqResetBtn.classList.toggle("hidden", !normalized);
+
+        if (filtered.length === 0) {
+          faqList.innerHTML = "";
+          faqEmpty.classList.remove("hidden");
+          return;
+        }
+
+        faqEmpty.classList.add("hidden");
+        faqList.innerHTML = filtered.map((item, idx) => `
+          <div class="accordion-item bg-white rounded-2xl border border-slate-200/80 shadow-2xs overflow-hidden">
+            <h3>
+              <button type="button"
+                      aria-expanded="false"
+                      class="accordion-trigger w-full px-5 py-4 sm:px-6 sm:py-5 text-left flex items-start justify-between gap-4 hover:bg-slate-50/80 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-blue">
+                <div class="flex items-start gap-3">
+                  <span class="font-extrabold text-brand-blue text-base sm:text-lg leading-snug shrink-0">Q.</span>
+                  <span class="font-bold text-navy text-[15px] sm:text-base leading-snug">${item.q}</span>
+                </div>
+                <i data-lucide="chevron-down" class="accordion-icon w-5 h-5 text-slate-400 shrink-0 mt-0.5"></i>
+              </button>
+            </h3>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <div class="px-5 pb-5 sm:px-6 sm:pb-6 pt-3 border-t border-slate-100 bg-brand-bg/50 flex items-start gap-3">
+                  <span class="font-extrabold text-brand-mint text-base leading-relaxed shrink-0">A.</span>
+                  <p class="text-sm sm:text-[15px] text-slate-700 leading-relaxed">${item.a}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join("");
+
+        lucide.createIcons();
+      };
+
+      setupAccordion(faqList);
+      renderFaqs();
+
+      faqSearch.addEventListener("input", (e) => {
+        renderFaqs(e.target.value);
+      });
+
+      faqResetBtn.addEventListener("click", () => {
+        faqSearch.value = "";
+        renderFaqs();
+        faqSearch.focus();
+      });
+
+      // 14. 스크롤 등장 애니메이션 (IntersectionObserver)
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      document.querySelectorAll(".reveal-section").forEach(section => {
+        observer.observe(section);
+      });
+
+      // Lucide 아이콘 초기 렌더링
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
